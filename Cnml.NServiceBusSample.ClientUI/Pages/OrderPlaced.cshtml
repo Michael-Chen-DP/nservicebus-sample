@@ -1,9 +1,14 @@
 ﻿@page
 @model OrderPlacedModel
 @{
-    ViewData["Title"] = "Order Placed";
+    ViewData["Title"] = "Order Status";
 }
 
 
 <h1 class="display-4">Your order was placed!</h1>
-<p><em>Order ID:</em> @Model.Id</p>
+<dl>
+    <dt>Order ID:</dt>
+    <dd>@Model.Id</dd>
+    <dt>Order Status:</dt>
+    <dd>@(Model.Status?.ToString() ?? "Unknown")</dd>
+</dl>

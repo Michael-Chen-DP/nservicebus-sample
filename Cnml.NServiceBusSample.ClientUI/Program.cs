@@ -1,3 +1,4 @@
+using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.Messages;
 using Cnml.NServiceBusSample.Orders;
 
@@ -17,6 +18,7 @@ builder.UseNServiceBus(endpointConfiguration);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddSingleton<IStatusService, InMemoryStatusService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
 WebApplication app = builder.Build();

@@ -1,14 +1,17 @@
-﻿using Cnml.NServiceBusSample.Messages;
+﻿using Cnml.NServiceBusSample.ClientUI.Orders;
+using Cnml.NServiceBusSample.Messages;
 
 namespace Cnml.NServiceBusSample.ClientUI;
 
 public sealed partial class OrderPlacedHandler(
-    ILogger<OrderPlacedHandler> logger)
+    ILogger<OrderPlacedHandler> logger,
+    IStatusService statusService)
     : IHandleMessages<OrderPlaced>
 {
     public Task Handle(OrderPlaced message, IMessageHandlerContext context)
     {
-        LogOrderPlaced(message.Id, message.Item, message.FullName, message.Timestamp);
+        LogOrderPlaced(message.Id, message.Item, message.FullName, message.PlacedAt);
+        statusService.SetOrderStatus(message.Id, OrderStatus.Placed);
         return Task.CompletedTask;
     }
 

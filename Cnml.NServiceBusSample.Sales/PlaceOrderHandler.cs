@@ -13,7 +13,7 @@ public partial class PlaceOrderHandler(
             .Delay(5000, context.CancellationToken)
             .ConfigureAwait(false);
         var placedOrder = message.ToPlaced();
-        LogOrderProcessed(placedOrder.Id, placedOrder.Timestamp);
+        LogOrderProcessed(placedOrder.Id, placedOrder.PlacedAt);
         await context
             .Publish(placedOrder)
             .ConfigureAwait(false);

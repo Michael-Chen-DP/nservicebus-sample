@@ -1,4 +1,4 @@
-using Cnml.NServiceBusSample.ClientUI.Data;
+﻿using Cnml.NServiceBusSample.ClientUI.Data;
 using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.Messages;
 
@@ -6,6 +6,7 @@ namespace Cnml.NServiceBusSample.Orders;
 
 public partial class OrderService(
     ILogger<OrderService> logger,
+    IStatusService statusService,
     IMessageSession messageSession)
     : IOrderService
 {
@@ -15,15 +16,18 @@ public partial class OrderService(
             Id = Guid.CreateVersion7(),
             FirstName = info.FirstName,
             LastName = info.LastName,
+            RequestedAt = DateTimeOffset.UtcNow,
             Item = info.Item,
         };
-        LogOrderPlaced(order.Id, order.Item);
         await messageSession
             .Send(order, cancellationToken)
             .ConfigureAwait(false);
+        statusService.SetOrderStatus(order.Id, OrderStatus.Created);
+        LogOrderPlaced(order.Id, order.Item);
         return order;
     }
 
-    [LoggerMessage(LogLevel.Information, Message = "Order {id} was placed for {item}.")]
+    [LoggerMessage(LogLevel.Information, Message = "Order {id} was created for {item}.")]
     private partial void LogOrderPlaced(Guid id, string item);
 }
+
