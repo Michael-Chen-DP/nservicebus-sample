@@ -10,5 +10,10 @@
     <dt>Order ID:</dt>
     <dd>@Model.Id</dd>
     <dt>Order Status:</dt>
-    <dd>@(Model.Status?.ToString() ?? "Unknown")</dd>
+    <dd id="orderStatus">@(Model.Status?.ToString() ?? "Unknown")</d>
 </dl>
+
+@section Scripts {
+    <script src="~/lib/signalr/dist/browser/signalr.js"></script>
+    <script src="~/js/site.js"></script>
+}

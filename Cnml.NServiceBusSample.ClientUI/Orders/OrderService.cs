@@ -22,7 +22,9 @@ public partial class OrderService(
         await messageSession
             .Send(order, cancellationToken)
             .ConfigureAwait(false);
-        statusService.SetOrderStatus(order.Id, OrderStatus.Created);
+        await statusService
+            .SetOrderStatus(order.Id, OrderStatus.Created)
+            .ConfigureAwait(false);
         LogOrderPlaced(order.Id, order.Item);
         return order;
     }

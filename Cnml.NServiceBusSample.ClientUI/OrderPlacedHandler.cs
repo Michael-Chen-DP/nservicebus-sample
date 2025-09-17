@@ -8,11 +8,12 @@ public sealed partial class OrderPlacedHandler(
     IStatusService statusService)
     : IHandleMessages<OrderPlaced>
 {
-    public Task Handle(OrderPlaced message, IMessageHandlerContext context)
+    public async Task Handle(OrderPlaced message, IMessageHandlerContext context)
     {
         LogOrderPlaced(message.Id, message.Item, message.FullName, message.PlacedAt);
-        statusService.SetOrderStatus(message.Id, OrderStatus.Placed);
-        return Task.CompletedTask;
+        await statusService
+            .SetOrderStatus(message.Id, OrderStatus.Placed)
+            .ConfigureAwait(false);
     }
 
     [LoggerMessage(LogLevel.Information, Message = "Order {id} by {user} for item {item} was placed at {time}.")]

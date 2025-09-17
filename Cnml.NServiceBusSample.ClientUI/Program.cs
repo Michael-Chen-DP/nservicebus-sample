@@ -1,6 +1,8 @@
 using Cnml.NServiceBusSample.ClientUI.Orders;
+using Cnml.NServiceBusSample.ClientUI.SignalR;
 using Cnml.NServiceBusSample.Messages;
 using Cnml.NServiceBusSample.Orders;
+using Microsoft.AspNetCore.Builder;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,7 @@ builder.UseNServiceBus(endpointConfiguration);
 builder.Services.AddRazorPages();
 builder.Services.AddSingleton<IStatusService, InMemoryStatusService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddSignalR();
 
 WebApplication app = builder.Build();
 
@@ -33,6 +36,7 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.MapHub<OrderHub>("/hub");
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
