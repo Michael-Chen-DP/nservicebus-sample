@@ -31,4 +31,73 @@ services:
         - "wget --quiet --spider http://$$RABBITMQ_DEFAULT_USER:$$RABBITMQ_DEFAULT_PASS@127.0.0.1:15672/api/overview"
       start_interval: 1s
       start_period: 30s
+      
+  servicepulse:
+    image: particular/servicepulse:latest
+    environment:
+      SERVICECONTROL_URL: http://servicecontrol:33333
+      MONITORING_URL: http://servicecontrol-monitoring:33633
+    ports:
+      - 9090:9090
+    depends_on:
+      servicecontrol:
+        condition: service_healthy
+      servicecontrol-monitoring:
+        condition: service_healthy
+      
+  servicecontrol:
+    image: particular/servicecontrol:latest
+    ports:
+      - 33333:33333
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      servicecontrol-ravendb:
+        condition: service_healthy
+      servicecontrol-audit:
+        condition: service_healthy
+    environment:
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
+      RAVENDB_CONNECTIONSTRING: http://servicecontrol-ravendb:8080
+      REMOTEINSTANCES: '[{"api_uri":"http://servicecontrol-audit:44444/api"}]'
+    command: --setup-and-run
+  
+  servicecontrol-monitoring:
+    image: particular/servicecontrol-monitoring:latest
+    ports:
+      - 33633:33633
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
+    command: --setup-and-run
+    
+  servicecontrol-audit:
+    image: particular/servicecontrol-audit:latest
+    ports:
+      - 44444:44444
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      servicecontrol-ravendb:
+        condition: service_healthy
+    environment:
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
+      RAVENDB_CONNECTIONSTRING: http://servicecontrol-ravendb:8080
+    command: --setup-and-run
 
+  servicecontrol-ravendb:
+    image: particular/servicecontrol-ravendb:latest        
+    volumes:
+      - db-config:/etc/ravendb
+      - db-data:/var/lib/ravendb/data
+      
+volumes:
+  db-config:
+    name: db-config
+  db-data:
+    name: db-data
