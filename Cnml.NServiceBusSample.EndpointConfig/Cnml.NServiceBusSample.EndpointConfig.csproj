@@ -8,8 +8,4 @@
     <PackageReference Include="NServiceBus.RabbitMQ" />
   </ItemGroup>
 	
-  <ItemGroup>
-    <ProjectReference Include="..\Cnml.NServiceBusSample.Messages\Cnml.NServiceBusSample.Messages.csproj" />
-  </ItemGroup>
-	
 </Project>

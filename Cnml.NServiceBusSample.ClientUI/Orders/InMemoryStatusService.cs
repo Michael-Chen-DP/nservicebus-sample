@@ -5,7 +5,7 @@ using System.Collections.Concurrent;
 namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public class InMemoryStatusService(
-    IHubContext<OrderHub, IOrderClient> hubContext) 
+    IHubContext<OrderHub, IOrderClient> hubContext)
     : IStatusService
 {
     private readonly ConcurrentDictionary<Guid, OrderStatus> _status = [];

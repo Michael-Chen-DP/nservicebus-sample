@@ -1,8 +1,7 @@
 ﻿using Cnml.NServiceBusSample.ClientUI.Data;
-using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.Messages;
 
-namespace Cnml.NServiceBusSample.Orders;
+namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public partial class OrderService(
     ILogger<OrderService> logger,
@@ -10,7 +9,8 @@ public partial class OrderService(
     IMessageSession messageSession)
     : IOrderService
 {
-    public async Task<PlaceOrder> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken) {
+    public async Task<PlaceOrder> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken)
+    {
         var order = new PlaceOrder()
         {
             Id = Guid.CreateVersion7(),

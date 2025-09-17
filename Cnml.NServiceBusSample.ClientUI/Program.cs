@@ -2,7 +2,6 @@ using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.ClientUI.SignalR;
 using Cnml.NServiceBusSample.EndpointConfig;
 using Cnml.NServiceBusSample.Messages;
-using Cnml.NServiceBusSample.Orders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +10,7 @@ builder.ConfigureEndpoint(
     endpointConfiguration,
     routing =>
     {
-        routing.RouteToEndpoint(typeof(OrderPlaced), "Sales");
+        routing.RouteToEndpoint(typeof(PlaceOrder), "Sales");
     });
 builder.UseNServiceBus(endpointConfiguration);
 
@@ -21,7 +20,7 @@ builder.Services.AddSingleton<IStatusService, InMemoryStatusService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddSignalR();
 
-WebApplication app = builder.Build();
+var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

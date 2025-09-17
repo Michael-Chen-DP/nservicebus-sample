@@ -12,6 +12,7 @@
 	
   <ItemGroup>
 	<ProjectReference Include="..\Cnml.NServiceBusSample.EndpointConfig\Cnml.NServiceBusSample.EndpointConfig.csproj" />
+	<ProjectReference Include="..\Cnml.NServiceBusSample.Messages\Cnml.NServiceBusSample.Messages.csproj" />
   </ItemGroup>
 	
 </Project>
