@@ -26,9 +26,16 @@ public static class EndpointConfigurationExtensions
         }
 
         var metrics = endpointConfiguration.EnableMetrics();
-        var serviceControlMetricsAddress = builder.Configuration.GetConnectionString("ServiceControl")
-            ?? throw new InvalidProgramException("No ServiceControl connection string provided!");
-        metrics.SendMetricDataToServiceControl(serviceControlMetricsAddress, TimeSpan.FromMinutes(1));
+        metrics.SendMetricDataToServiceControl(
+            "Particular.Monitoring",
+            TimeSpan.FromSeconds(10));
+
+        endpointConfiguration.AuditProcessedMessagesTo("audit");
+
+        endpointConfiguration.SendHeartbeatTo(
+            "Particular.ServiceControl",
+            TimeSpan.FromSeconds(10), 
+            TimeSpan.FromSeconds(30));
 
         endpointConfiguration.EnableInstallers();
 
