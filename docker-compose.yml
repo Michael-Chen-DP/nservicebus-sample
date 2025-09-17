@@ -23,7 +23,6 @@ services:
       RABBITMQ_DEFAULT_USER: michael
       RABBITMQ_DEFAULT_PASS: password
     ports:
-      - 5672:5672
       - 15672:15672
     healthcheck:
       test: rabbitmq-diagnostics check_port_connectivity
@@ -47,8 +46,6 @@ services:
       
   servicecontrol:
     image: particular/servicecontrol:latest
-    ports:
-      - 33333:33333
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -65,8 +62,6 @@ services:
   
   servicecontrol-monitoring:
     image: particular/servicecontrol-monitoring:latest
-    ports:
-      - 33633:33633
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -77,8 +72,6 @@ services:
     
   servicecontrol-audit:
     image: particular/servicecontrol-audit:latest
-    ports:
-      - 44444:44444
     depends_on:
       rabbitmq:
         condition: service_healthy
