@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Order";
+}
+
+<h1 class="display-4">Place Your Order</h1>
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Input.FirstName" class="form-label"></label>
+        <input asp-for="Input.FirstName" type="text" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Input.LastName" class="form-label"></label>
+        <input asp-for="Input.LastName" type="text" class="form-control" required>
+    </div>
+    <div class="col-md-12">
+        <label asp-for="Input.Item" class="form-label"></label>
+        <input asp-for="Input.Item" type="text" class="form-control" required>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Place order</button>
+    </div>
+</form>

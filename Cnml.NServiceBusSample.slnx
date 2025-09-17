@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="Cnml.NServiceBusSample.ClientUI/Cnml.NServiceBusSample.ClientUI.csproj" />
+  <Project Path="Cnml.NServiceBusSample.Messages/Cnml.NServiceBusSample.Messages.csproj" />
+  <Project Path="Cnml.NServiceBusSample.Sales/Cnml.NServiceBusSample.Sales.csproj" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>
