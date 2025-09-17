@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Cnml.NServiceBusSample.Data;
+namespace Cnml.NServiceBusSample.ClientUI.Data;
 
 public class OrderInfo
 {

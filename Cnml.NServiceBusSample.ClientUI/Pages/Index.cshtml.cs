@@ -1,9 +1,9 @@
-using Cnml.NServiceBusSample.Data;
-using Cnml.NServiceBusSample.Orders;
+using Cnml.NServiceBusSample.ClientUI.Data;
+using Cnml.NServiceBusSample.ClientUI.Orders;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Cnml.NServiceBusSample.Pages;
+namespace Cnml.NServiceBusSample.ClientUI.Pages;
 
 public class IndexModel(IOrderService orderService) : PageModel
 {

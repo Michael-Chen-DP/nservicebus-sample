@@ -1,4 +1,5 @@
-﻿using Cnml.NServiceBusSample.Data;
+using Cnml.NServiceBusSample.ClientUI.Data;
+using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.Messages;
 
 namespace Cnml.NServiceBusSample.Orders;

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Cnml.NServiceBusSample.Pages;
+namespace Cnml.NServiceBusSample.ClientUI.Pages;
 
 public class OrderPlacedModel : PageModel
 {
