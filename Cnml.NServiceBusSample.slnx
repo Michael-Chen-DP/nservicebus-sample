@@ -4,6 +4,7 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="Cnml.NServiceBusSample.ClientUI/Cnml.NServiceBusSample.ClientUI.csproj" />
+  <Project Path="Cnml.NServiceBusSample.EndpointConfig/Cnml.NServiceBusSample.EndpointConfig.csproj" />
   <Project Path="Cnml.NServiceBusSample.Messages/Cnml.NServiceBusSample.Messages.csproj" />
   <Project Path="Cnml.NServiceBusSample.Sales/Cnml.NServiceBusSample.Sales.csproj" />
   <Project Path="docker-compose.dcproj">

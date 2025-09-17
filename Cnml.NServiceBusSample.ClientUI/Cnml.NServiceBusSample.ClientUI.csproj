@@ -8,12 +8,10 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
     <PackageReference Include="NServiceBus" />
-    <PackageReference Include="NServiceBus.Extensions.Hosting" />
-    <PackageReference Include="NServiceBus.RabbitMQ" />
   </ItemGroup>
 	
   <ItemGroup>
-    <ProjectReference Include="..\Cnml.NServiceBusSample.Messages\Cnml.NServiceBusSample.Messages.csproj" />
+	<ProjectReference Include="..\Cnml.NServiceBusSample.EndpointConfig\Cnml.NServiceBusSample.EndpointConfig.csproj" />
   </ItemGroup>
 	
 </Project>

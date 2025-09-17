@@ -26,11 +26,11 @@ services:
       - 5672:5672
       - 15672:15672
     healthcheck:
-      test: 
-        - "CMD-SHELL"
-        - "wget --quiet --spider http://$$RABBITMQ_DEFAULT_USER:$$RABBITMQ_DEFAULT_PASS@127.0.0.1:15672/api/overview"
+      test: rabbitmq-diagnostics check_port_connectivity
       start_interval: 1s
       start_period: 30s
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
       
   servicepulse:
     image: particular/servicepulse:latest
@@ -97,7 +97,6 @@ services:
       - db-data:/var/lib/ravendb/data
       
 volumes:
+  rabbitmq-data:
   db-config:
-    name: db-config
   db-data:
-    name: db-data
