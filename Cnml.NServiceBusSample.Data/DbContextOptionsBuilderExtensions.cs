@@ -19,7 +19,7 @@ public static class DbContextOptionsBuilderExtensions
         string connectionString)
         where T : DbContext
     {
-        ((DbContextOptionsBuilder)options)
+        _ = ((DbContextOptionsBuilder)options)
             .UseConfiguredNpgsql(connectionString);
         return options;
     }

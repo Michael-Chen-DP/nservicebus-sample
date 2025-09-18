@@ -11,7 +11,7 @@ public sealed partial class OrderPlacedHandler(
     public async Task Handle(OrderPlaced message, IMessageHandlerContext context)
     {
         LogOrderPlaced(message.Id, message.Item, message.FullName, message.PlacedAt);
-        await orderService
+        _ = await orderService
             .SetStatusAsync(message.Id, OrderStatus.Placed, context.CancellationToken)
             .ConfigureAwait(false);
     }

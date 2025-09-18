@@ -36,7 +36,10 @@ public partial class OrderService(
         if (await GetOrderAsync(id, cancellationToken)
             .ConfigureAwait(false)
             is not { } order)
+        {
             return null;
+        }
+
         order.Status = status;
         await SaveAndNotifyAsync(order, cancellationToken)
             .ConfigureAwait(false);
@@ -53,7 +56,7 @@ public partial class OrderService(
             LastName = info.LastName,
             Item = info.Item,
         };
-        await dbContext.Orders
+        _ = await dbContext.Orders
             .AddAsync(order, cancellationToken)
             .ConfigureAwait(false);
         await SaveAndNotifyAsync(order, cancellationToken)
@@ -65,9 +68,12 @@ public partial class OrderService(
     {
         var entry = dbContext.Orders.Entry(order);
         if (entry.State is not EntityState.Unchanged)
-            await dbContext
+        {
+            _ = await dbContext
                 .SaveChangesAsync(cancellationToken)
                 .ConfigureAwait(false);
+        }
+
         await NotifyClientAsync(order)
             .ConfigureAwait(false);
     }

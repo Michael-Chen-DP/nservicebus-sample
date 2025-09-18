@@ -1,43 +1,43 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Hosting;
-
-namespace Cnml.NServiceBusSample.EndpointConfig;
+﻿namespace Cnml.NServiceBusSample.EndpointConfig;
 
 public static class EndpointConfigurationExtensions
 {
-    public static IHostApplicationBuilder ConfigureEndpoint(
-        this IHostApplicationBuilder builder,
-        EndpointConfiguration endpointConfiguration,
-        Action<RoutingSettings<RabbitMQTransport>>? configureRouting = default)
+    private static readonly ServicePlatformConnectionConfiguration _configuration = new()
     {
-        _ = endpointConfiguration.UseSerialization<SystemJsonSerializer>();
-
-        var transport = endpointConfiguration.UseTransport<RabbitMQTransport>();
-        var rabbitMqConnectionString = builder.Configuration.GetConnectionString("RabbitMQ")
-            ?? throw new InvalidProgramException("No RabbitMQ connection string provided!");
-        _ = transport.UseConventionalRoutingTopology(QueueType.Quorum);
-        _ = transport.ConnectionString(rabbitMqConnectionString);
-
-        if (configureRouting is not null)
+        ErrorQueue = "error",
+        Heartbeats = new()
         {
-            var routing = transport.Routing();
-            configureRouting(routing);
+            Enabled = true,
+            HeartbeatsQueue = "Particular.ServiceControl",
+            Frequency = TimeSpan.FromSeconds(10),
+            TimeToLive = TimeSpan.FromSeconds(40),
+        },
+        CustomChecks = new()
+        {
+            Enabled = true,
+            CustomChecksQueue = "Particular.ServiceControl"
+        },
+        MessageAudit = new()
+        {
+            Enabled = true,
+            AuditQueue = "audit"
+        },
+        SagaAudit = new()
+        {
+            Enabled = true,
+            SagaAuditQueue = "audit"
+        },
+        Metrics = new()
+        {
+            Enabled = true,
+            MetricsQueue = "Particular.Monitoring",
+            Interval = TimeSpan.FromSeconds(1),
         }
+    };
 
-        var metrics = endpointConfiguration.EnableMetrics();
-        metrics.SendMetricDataToServiceControl(
-            "Particular.Monitoring",
-            TimeSpan.FromSeconds(10));
-
-        endpointConfiguration.AuditProcessedMessagesTo("audit");
-
-        endpointConfiguration.SendHeartbeatTo(
-            "Particular.ServiceControl",
-            TimeSpan.FromSeconds(10),
-            TimeSpan.FromSeconds(30));
-
-        endpointConfiguration.EnableInstallers();
-
-        return builder;
+    public static EndpointConfiguration UseServicePlatform(this EndpointConfiguration endpointConfiguration)
+    {
+        endpointConfiguration.ConnectToServicePlatform(_configuration);
+        return endpointConfiguration;
     }
 }

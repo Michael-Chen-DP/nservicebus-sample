@@ -22,7 +22,10 @@ public class OrderPlacedModel(
             .GetOrderAsync(Id, cancellationToken)
             .ConfigureAwait(false)
             is not { } order)
+        {
             return NotFound();
+        }
+
         Order = order;
         return Page();
     }

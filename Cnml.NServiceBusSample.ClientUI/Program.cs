@@ -39,12 +39,14 @@ builder.Services.AddHealthChecks()
 var app = builder.Build();
 
 await using (var scope = app.Services.CreateAsyncScope())
+{
     await scope
         .ServiceProvider
         .GetRequiredService<AppDbContext>()
         .Database
         .MigrateAsync()
         .ConfigureAwait(false);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

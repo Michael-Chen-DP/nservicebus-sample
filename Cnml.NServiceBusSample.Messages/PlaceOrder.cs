@@ -1,13 +1,12 @@
 ﻿namespace Cnml.NServiceBusSample.Messages;
 
-public class PlaceOrder : IMessage
+public class PlaceOrder : IMessage, IFullName
 {
     public required Guid Id { get; set; }
     public required string FirstName { get; set; }
     public required string LastName { get; set; }
     public required string Item { get; set; }
     public required DateTimeOffset RequestedAt { get; set; }
-    public string FullName => $"{FirstName} {LastName}";
 
     public static PlaceOrder FromOrder(Order order) => new()
     {

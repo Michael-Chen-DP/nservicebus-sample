@@ -1,6 +1,6 @@
 ﻿namespace Cnml.NServiceBusSample.Messages;
 
-public class OrderPlaced : IEvent
+public class OrderPlaced : IEvent, IFullName
 {
     public required Guid Id { get; set; }
     public required DateTimeOffset RequestedAt { get; set; }
@@ -8,5 +8,4 @@ public class OrderPlaced : IEvent
     public required string FirstName { get; set; }
     public required string LastName { get; set; }
     public required string Item { get; set; }
-    public string FullName => $"{FirstName} {LastName}";
 }
