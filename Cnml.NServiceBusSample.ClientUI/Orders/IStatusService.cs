@@ -4,6 +4,6 @@ namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public interface IStatusService
 {
-    OrderStatus? GetOrderStatus(Guid id);
-    Task SetOrderStatus(Guid id, OrderStatus status);
+    Task<OrderStatus?> GetOrderStatus(Guid id, CancellationToken cancellationToken);
+    Task SetOrderStatus(Guid id, OrderStatus status, CancellationToken cancellationToken);
 }

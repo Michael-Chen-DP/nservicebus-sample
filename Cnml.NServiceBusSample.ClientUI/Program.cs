@@ -25,7 +25,7 @@ builder.Services.AddDbContextPool<AppDbContext>(options => options
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<IStatusService, InMemoryStatusService>();
+builder.Services.AddScoped<IStatusService, DbStatusService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddSignalR();
 builder.Services.AddDataProtection()

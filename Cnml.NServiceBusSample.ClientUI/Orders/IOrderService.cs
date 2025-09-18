@@ -5,6 +5,6 @@ namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public interface IOrderService
 {
-    Task<PlaceOrder> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken);
+    Task<Order> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken);
 }
 

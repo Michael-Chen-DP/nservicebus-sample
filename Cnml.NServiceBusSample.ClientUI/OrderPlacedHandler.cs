@@ -12,7 +12,7 @@ public sealed partial class OrderPlacedHandler(
     {
         LogOrderPlaced(message.Id, message.Item, message.FullName, message.PlacedAt);
         await statusService
-            .SetOrderStatus(message.Id, OrderStatus.Placed)
+            .SetOrderStatus(message.Id, OrderStatus.Placed, context.CancellationToken)
             .ConfigureAwait(false);
     }
 

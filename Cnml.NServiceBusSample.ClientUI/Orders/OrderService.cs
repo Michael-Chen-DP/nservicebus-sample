@@ -1,29 +1,41 @@
 ﻿using Cnml.NServiceBusSample.ClientUI.Data;
+using Cnml.NServiceBusSample.Data;
 using Cnml.NServiceBusSample.Messages;
 
 namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public partial class OrderService(
     ILogger<OrderService> logger,
-    IStatusService statusService,
+    AppDbContext dbContext,
     IMessageSession messageSession)
     : IOrderService
 {
-    public async Task<PlaceOrder> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken)
+    public async Task<Order> PlaceOrderAsync(OrderInfo info, CancellationToken cancellationToken)
     {
-        var order = new PlaceOrder()
+        var order = new Order()
         {
             Id = Guid.CreateVersion7(),
+            Status = OrderStatus.Created,
             FirstName = info.FirstName,
             LastName = info.LastName,
-            RequestedAt = DateTimeOffset.UtcNow,
             Item = info.Item,
         };
-        await messageSession
-            .Send(order, cancellationToken)
+        await dbContext.Orders
+            .AddAsync(order, cancellationToken)
             .ConfigureAwait(false);
-        await statusService
-            .SetOrderStatus(order.Id, OrderStatus.Created)
+        await dbContext
+            .SaveChangesAsync(cancellationToken)
+            .ConfigureAwait(false);
+        var command = new PlaceOrder()
+        {
+            Id = Guid.CreateVersion7(),
+            FirstName = order.FirstName,
+            LastName = order.LastName,
+            RequestedAt = DateTimeOffset.UtcNow,
+            Item = order.Item,
+        };
+        await messageSession
+            .Send(command, cancellationToken)
             .ConfigureAwait(false);
         LogOrderPlaced(order.Id, order.Item);
         return order;

@@ -14,11 +14,13 @@ public class OrderPlacedModel(
 
     public OrderStatus? Status { get; private set; }
 
-    public ActionResult OnGet()
+    public async Task<ActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
             return BadRequest();
-        Status = statusService.GetOrderStatus(Id);
+        Status = await statusService
+            .GetOrderStatus(Id, cancellationToken)
+            .ConfigureAwait(false);
         return Page();
     }
 }
