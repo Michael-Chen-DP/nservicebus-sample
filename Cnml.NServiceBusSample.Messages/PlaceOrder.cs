@@ -9,6 +9,15 @@ public class PlaceOrder : IMessage
     public required DateTimeOffset RequestedAt { get; set; }
     public string FullName => $"{FirstName} {LastName}";
 
+    public static PlaceOrder FromOrder(Order order) => new()
+    {
+        Id = order.Id,
+        FirstName = order.FirstName,
+        LastName = order.LastName,
+        RequestedAt = DateTimeOffset.UtcNow,
+        Item = order.Item,
+    };
+
     public OrderPlaced ToPlaced(DateTimeOffset? timestamp = default) => new()
     {
         Id = Id,

@@ -8,9 +8,13 @@
 <h1 class="display-4">Your order was placed!</h1>
 <dl>
     <dt>Order ID:</dt>
-    <dd id="orderId">@Model.Id</dd>
+    <dd id="orderId">@Model.Order.Id</dd>
+    <dt>Name:</dt>
+    <dd id="orderName">@Model.Order.FullName</dd>
+    <dt>Item:</dt>
+    <dd id="orderItem">@Model.Order.Item</dd>
     <dt>Order Status:</dt>
-    <dd id="orderStatus">@(Model.Status?.ToString() ?? "Unknown")</dd>
+    <dd id="orderStatus">@Model.Order.Status</dd>
 </dl>
 
 @section Scripts {

@@ -6,21 +6,24 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace Cnml.NServiceBusSample.ClientUI.Pages;
 
 public class OrderPlacedModel(
-    IStatusService statusService)
+    IOrderService orderService)
     : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public required Guid Id { get; set; }
 
-    public OrderStatus? Status { get; private set; }
+    public Order Order { get; private set; } = default!;
 
     public async Task<ActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
             return BadRequest();
-        Status = await statusService
-            .GetOrderStatus(Id, cancellationToken)
-            .ConfigureAwait(false);
+        if (await orderService
+            .GetOrderAsync(Id, cancellationToken)
+            .ConfigureAwait(false)
+            is not { } order)
+            return NotFound();
+        Order = order;
         return Page();
     }
 }
