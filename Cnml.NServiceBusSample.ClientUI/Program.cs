@@ -1,7 +1,10 @@
 using Cnml.NServiceBusSample.ClientUI.Orders;
 using Cnml.NServiceBusSample.ClientUI.SignalR;
+using Cnml.NServiceBusSample.Data;
 using Cnml.NServiceBusSample.EndpointConfig;
 using Cnml.NServiceBusSample.Messages;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,13 +17,29 @@ builder.ConfigureEndpoint(
     });
 builder.UseNServiceBus(endpointConfiguration);
 
+var npgsqlConnectionString = builder.Configuration.GetConnectionString("Npgsql")
+    ?? throw new InvalidProgramException("No Npgsql connection string provided!");
+builder.Services.AddDbContextPool<AppDbContext>(options => options
+    .UseConfiguredNpgsql(npgsqlConnectionString)
+);
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddSingleton<IStatusService, InMemoryStatusService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddSignalR();
+builder.Services.AddDataProtection()
+    .PersistKeysToDbContext<AppDbContext>();
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+    await scope
+        .ServiceProvider
+        .GetRequiredService<AppDbContext>()
+        .Database
+        .MigrateAsync()
+        .ConfigureAwait(false);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -37,4 +56,6 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
-await app.RunAsync();
+await app
+    .RunAsync()
+    .ConfigureAwait(false);

@@ -1,4 +1,19 @@
 services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: sample
+      POSTGRES_USER: sample
+      POSTGRES_PASSWORD: password
+    volumes:
+      - pgsql:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER
+      start_interval: 1s
+      start_period: 30s
+
   sales:
     image: ${DOCKER_REGISTRY-}sales
     build:
@@ -15,6 +30,8 @@ services:
       dockerfile: Cnml.NServiceBusSample.ClientUI/Dockerfile
     depends_on:
       rabbitmq:
+        condition: service_healthy
+      db:
         condition: service_healthy
 
   rabbitmq:
@@ -84,12 +101,15 @@ services:
     command: --setup-and-run
 
   servicecontrol-ravendb:
-    image: particular/servicecontrol-ravendb:latest        
+    image: particular/servicecontrol-ravendb:latest   
+    ports:
+      - 127.0.0.1:8080:8080
     volumes:
       - db-config:/etc/ravendb
       - db-data:/var/lib/ravendb/data
       
 volumes:
+  pgsql:
   rabbitmq-data:
   db-config:
   db-data:
