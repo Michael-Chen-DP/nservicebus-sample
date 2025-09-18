@@ -4,6 +4,7 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="Cnml.NServiceBusSample.ClientUI/Cnml.NServiceBusSample.ClientUI.csproj" />
+  <Project Path="Cnml.NServiceBusSample.Data/Cnml.NServiceBusSample.Data.csproj" Id="7394ced2-4bb3-444b-a598-196237ba803a" />
   <Project Path="Cnml.NServiceBusSample.EndpointConfig/Cnml.NServiceBusSample.EndpointConfig.csproj" />
   <Project Path="Cnml.NServiceBusSample.Messages/Cnml.NServiceBusSample.Messages.csproj" />
   <Project Path="Cnml.NServiceBusSample.Sales/Cnml.NServiceBusSample.Sales.csproj" />

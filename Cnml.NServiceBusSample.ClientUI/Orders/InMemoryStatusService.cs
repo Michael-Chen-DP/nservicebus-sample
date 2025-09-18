@@ -1,4 +1,5 @@
 ﻿using Cnml.NServiceBusSample.ClientUI.SignalR;
+using Cnml.NServiceBusSample.Messages;
 using Microsoft.AspNetCore.SignalR;
 using System.Collections.Concurrent;
 

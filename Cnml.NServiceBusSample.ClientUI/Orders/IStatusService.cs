@@ -1,4 +1,5 @@
-﻿
+using Cnml.NServiceBusSample.Messages;
+
 namespace Cnml.NServiceBusSample.ClientUI.Orders;
 
 public interface IStatusService

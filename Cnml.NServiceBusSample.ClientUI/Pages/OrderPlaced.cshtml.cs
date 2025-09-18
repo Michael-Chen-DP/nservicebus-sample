@@ -1,4 +1,5 @@
 using Cnml.NServiceBusSample.ClientUI.Orders;
+using Cnml.NServiceBusSample.Messages;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

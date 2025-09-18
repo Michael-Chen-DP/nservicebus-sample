@@ -1,4 +1,4 @@
-﻿namespace Cnml.NServiceBusSample.ClientUI.Orders;
+﻿namespace Cnml.NServiceBusSample.Messages;
 
 public enum OrderStatus
 {
