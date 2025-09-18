@@ -33,6 +33,8 @@ builder.Services.AddSignalR()
     );
 builder.Services.AddDataProtection()
     .PersistKeysToDbContext<AppDbContext>();
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<AppDbContext>();
 
 var app = builder.Build();
 
@@ -54,6 +56,8 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.MapHealthChecks("/healthz")
+    .RequireHost("localhost", "127.0.0.1");
 app.MapHub<OrderHub>("/hub");
 app.MapStaticAssets();
 app.MapRazorPages()

@@ -30,3 +30,5 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "Cnml.NServiceBusSample.ClientUI.dll"]
+HEALTHCHECK --start-period=30s \
+  CMD wget -q --spider http://127.0.0.1:8080/healthz || exit 1
