@@ -5,6 +5,7 @@ using Cnml.NServiceBusSample.EndpointConfig;
 using Cnml.NServiceBusSample.Messages;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,7 +27,10 @@ builder.Services.AddDbContextPool<AppDbContext>(options => options
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<IOrderService, OrderService>();
-builder.Services.AddSignalR();
+builder.Services.AddSignalR()
+    .AddJsonProtocol(options => options
+        .PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter<OrderStatus>())
+    );
 builder.Services.AddDataProtection()
     .PersistKeysToDbContext<AppDbContext>();
 

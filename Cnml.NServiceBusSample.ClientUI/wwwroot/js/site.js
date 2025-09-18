@@ -15,14 +15,13 @@
         console.log("Status updated:", id, status);
         if (id !== orderIdLabel.textContent)
             return;
-        const name = status === 0 ? "Created" : (status === 1 ? "Placed" : "Unknown");
         Toastify({
-            text: `Your order status changed to ${name.toLowerCase()}!`,
+            text: `Your order status changed to ${status.toLowerCase()}!`,
             close: true,
         }).showToast();
         const orderStatusLabel = document.getElementById("orderStatus");
         if (orderStatusLabel !== null) {
-            orderStatusLabel.innerText = name;
+            orderStatusLabel.innerText = status;
         }
     });
 
