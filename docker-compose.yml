@@ -25,6 +25,7 @@ services:
       ADMINER_DESIGN: pepa-linha
 
   sales:
+    hostname: sales
     image: ${DOCKER_REGISTRY-}sales
     build:
       context: .
@@ -34,6 +35,7 @@ services:
         condition: service_healthy
 
   clientui:
+    hostname: clientui
     image: ${DOCKER_REGISTRY-}clientui
     build:
       context: .
@@ -73,9 +75,9 @@ services:
       servicecontrol-monitoring:
         condition: service_healthy
       
-  servicecontrol:
+  servicecontrol-setup: &servicecontrol
     image: particular/servicecontrol:latest
-    depends_on:
+    depends_on: &servicecontrol-deps
       rabbitmq:
         condition: service_healthy
       servicecontrol-ravendb:
@@ -87,21 +89,37 @@ services:
       CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
       RAVENDB_CONNECTIONSTRING: http://servicecontrol-ravendb:8080
       REMOTEINSTANCES: '[{"api_uri":"http://servicecontrol-audit:44444/api"}]'
-    command: --setup-and-run
+    command: --setup
   
-  servicecontrol-monitoring:
-    image: particular/servicecontrol-monitoring:latest
+  servicecontrol:
+    <<: *servicecontrol
     depends_on:
+      <<: *servicecontrol-deps
+      servicecontrol-setup:
+        condition: service_completed_successfully
+    command: []
+  
+  servicecontrol-monitoring-setup: &servicecontrol-monitoring
+    image: particular/servicecontrol-monitoring:latest
+    depends_on: &servicecontrol-monitoring-deps
       rabbitmq:
         condition: service_healthy
     environment:
       TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
       CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
-    command: --setup-and-run
+    command: --setup
     
-  servicecontrol-audit:
-    image: particular/servicecontrol-audit:latest
+  servicecontrol-monitoring:
+    <<: *servicecontrol-monitoring
     depends_on:
+      <<: *servicecontrol-monitoring-deps
+      servicecontrol-monitoring-setup:
+        condition: service_completed_successfully
+    command: []
+  
+  servicecontrol-audit-setup: &servicecontrol-audit
+    image: particular/servicecontrol-audit:latest
+    depends_on: &servicecontrol-audit-deps
       rabbitmq:
         condition: service_healthy
       servicecontrol-ravendb:
@@ -110,8 +128,16 @@ services:
       TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
       CONNECTIONSTRING: host=rabbitmq;username=michael;password=password
       RAVENDB_CONNECTIONSTRING: http://servicecontrol-ravendb:8080
-    command: --setup-and-run
-
+    command: --setup
+    
+  servicecontrol-audit:
+    <<: *servicecontrol-audit
+    depends_on:
+      <<: *servicecontrol-audit-deps
+      servicecontrol-audit-setup:
+        condition: service_completed_successfully
+    command: []
+  
   servicecontrol-ravendb:
     image: particular/servicecontrol-ravendb:latest   
     ports:
